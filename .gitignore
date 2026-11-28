@@ -1,0 +1,12 @@
+build/
+.cache/
+compile_commands.json
+*.mcol
+*.mcol.tmp
+*.tmp
+__pycache__/
+*.pyc
+benchmarks/results/*.png
+data/
+.vscode/
+.idea/

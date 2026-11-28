@@ -1,0 +1,65 @@
+comparison,query_id,variant,dataset_rows,dataset_bytes,query,threads,batch_size,row_groups_total,row_groups_skipped,bytes_read,repetitions,median_ms,min_ms,max_ms,rows_per_sec
+row_vs_columnar,Q1,row_baseline,1000000,53628667,"SELECT region, SUM(amount) AS total FROM sales GROUP BY region",1,2048,16,0,53623848,5,193.0704,191.5493,205.8057,5179457
+row_vs_columnar,Q1,columnar_unoptimized,1000000,53628667,"SELECT region, SUM(amount) AS total FROM sales GROUP BY region",1,2048,16,0,53623848,5,115.8779,115.2523,118.2321,8629774
+row_vs_columnar,Q1,columnar_optimized,1000000,53628667,"SELECT region, SUM(amount) AS total FROM sales GROUP BY region",1,2048,16,0,17081186,5,68.9876,67.3517,73.8687,14495360
+row_vs_columnar,Q2,row_baseline,1000000,53628667,"SELECT category, COUNT(*) AS total FROM sales WHERE amount > 500 GROUP BY category",1,2048,16,0,53623848,5,175.7473,169.8327,250.8797,5689987
+row_vs_columnar,Q2,columnar_unoptimized,1000000,53628667,"SELECT category, COUNT(*) AS total FROM sales WHERE amount > 500 GROUP BY category",1,2048,16,0,53623848,5,135.9859,110.5215,147.5430,7353704
+row_vs_columnar,Q2,columnar_optimized,1000000,53628667,"SELECT category, COUNT(*) AS total FROM sales WHERE amount > 500 GROUP BY category",1,2048,16,0,19166846,5,60.7294,60.6688,75.7864,16466484
+row_vs_columnar,Q3,row_baseline,1000000,53628667,"SELECT region, AVG(amount) AS avg_amount FROM sales WHERE quantity >= 3 AND cancelled = false GROUP BY region",1,2048,16,0,53623848,5,202.0107,201.0362,281.3278,4950234
+row_vs_columnar,Q3,columnar_unoptimized,1000000,53628667,"SELECT region, AVG(amount) AS avg_amount FROM sales WHERE quantity >= 3 AND cancelled = false GROUP BY region",1,2048,16,0,53623848,5,143.4582,141.6508,156.5350,6970670
+row_vs_columnar,Q3,columnar_optimized,1000000,53628667,"SELECT region, AVG(amount) AS avg_amount FROM sales WHERE quantity >= 3 AND cancelled = false GROUP BY region",1,2048,16,0,26331730,5,88.9393,86.8519,95.2097,11243629
+row_vs_columnar,Q4,row_baseline,1000000,53628667,"SELECT COUNT(*) FROM sales WHERE amount > 1000",1,2048,16,0,53623848,5,146.3584,145.6834,153.2404,6832544
+row_vs_columnar,Q4,columnar_unoptimized,1000000,53628667,"SELECT COUNT(*) FROM sales WHERE amount > 1000",1,2048,16,0,53623848,5,86.6918,84.4781,88.1110,11535118
+row_vs_columnar,Q4,columnar_optimized,1000000,53628667,"SELECT COUNT(*) FROM sales WHERE amount > 1000",1,2048,16,0,8125272,5,11.9832,11.9176,12.2455,83450331
+row_vs_columnar,Q5,row_baseline,1000000,53628667,"SELECT category, MIN(amount) AS minimum, MAX(amount) AS maximum FROM sales GROUP BY category",1,2048,16,0,53623848,5,190.4095,188.7861,194.6233,5251839
+row_vs_columnar,Q5,columnar_unoptimized,1000000,53628667,"SELECT category, MIN(amount) AS minimum, MAX(amount) AS maximum FROM sales GROUP BY category",1,2048,16,0,53623848,5,115.4125,115.0257,117.1111,8664570
+row_vs_columnar,Q5,columnar_optimized,1000000,53628667,"SELECT category, MIN(amount) AS minimum, MAX(amount) AS maximum FROM sales GROUP BY category",1,2048,16,0,19166846,5,76.4483,75.8670,79.1001,13080736
+threads,Q1,1_thread,1000000,53628667,"SELECT region, SUM(amount) AS total FROM sales GROUP BY region",1,2048,16,0,17081186,5,66.9860,66.9573,67.5110,14928484
+threads,Q1,2_threads,1000000,53628667,"SELECT region, SUM(amount) AS total FROM sales GROUP BY region",2,2048,16,0,17081186,5,50.6635,37.1720,56.3936,19738089
+threads,Q1,4_threads,1000000,53628667,"SELECT region, SUM(amount) AS total FROM sales GROUP BY region",4,2048,16,0,17081186,5,36.3124,35.9997,37.3293,27538805
+threads,Q2,1_thread,1000000,53628667,"SELECT category, COUNT(*) AS total FROM sales WHERE amount > 500 GROUP BY category",1,2048,16,0,19166846,5,59.9352,59.8515,60.1525,16684696
+threads,Q2,2_threads,1000000,53628667,"SELECT category, COUNT(*) AS total FROM sales WHERE amount > 500 GROUP BY category",2,2048,16,0,19166846,5,44.5790,42.2250,61.0137,22432101
+threads,Q2,4_threads,1000000,53628667,"SELECT category, COUNT(*) AS total FROM sales WHERE amount > 500 GROUP BY category",4,2048,16,0,19166846,5,33.6725,32.1074,44.4385,29697818
+threads,Q3,1_thread,1000000,53628667,"SELECT region, AVG(amount) AS avg_amount FROM sales WHERE quantity >= 3 AND cancelled = false GROUP BY region",1,2048,16,0,26331730,5,86.9551,86.6381,87.2848,11500189
+threads,Q3,2_threads,1000000,53628667,"SELECT region, AVG(amount) AS avg_amount FROM sales WHERE quantity >= 3 AND cancelled = false GROUP BY region",2,2048,16,0,26331730,5,51.3133,48.7765,56.0272,19488109
+threads,Q3,4_threads,1000000,53628667,"SELECT region, AVG(amount) AS avg_amount FROM sales WHERE quantity >= 3 AND cancelled = false GROUP BY region",4,2048,16,0,26331730,5,52.9735,50.3962,60.7383,18877351
+threads,Q4,1_thread,1000000,53628667,"SELECT COUNT(*) FROM sales WHERE amount > 1000",1,2048,16,0,8125272,5,11.9555,11.7383,12.0598,83643497
+threads,Q4,2_threads,1000000,53628667,"SELECT COUNT(*) FROM sales WHERE amount > 1000",2,2048,16,0,8125272,5,6.3675,6.2949,6.6557,157046668
+threads,Q4,4_threads,1000000,53628667,"SELECT COUNT(*) FROM sales WHERE amount > 1000",4,2048,16,0,8125272,5,6.4508,6.3972,6.6517,155019725
+threads,Q5,1_thread,1000000,53628667,"SELECT category, MIN(amount) AS minimum, MAX(amount) AS maximum FROM sales GROUP BY category",1,2048,16,0,19166846,5,76.1027,76.0009,77.2994,13140143
+threads,Q5,2_threads,1000000,53628667,"SELECT category, MIN(amount) AS minimum, MAX(amount) AS maximum FROM sales GROUP BY category",2,2048,16,0,19166846,5,40.6575,40.1591,42.1886,24595733
+threads,Q5,4_threads,1000000,53628667,"SELECT category, MIN(amount) AS minimum, MAX(amount) AS maximum FROM sales GROUP BY category",4,2048,16,0,19166846,5,41.7023,39.8456,43.5158,23979490
+optimizer,Q1,none,1000000,53628667,"SELECT region, SUM(amount) AS total FROM sales GROUP BY region",1,2048,16,0,53623848,5,117.8205,113.9208,162.4326,8487490
+optimizer,Q1,projection_pushdown_only,1000000,53628667,"SELECT region, SUM(amount) AS total FROM sales GROUP BY region",1,2048,16,0,17081186,5,67.1432,66.7907,67.2578,14893548
+optimizer,Q1,predicate_pushdown_only,1000000,53628667,"SELECT region, SUM(amount) AS total FROM sales GROUP BY region",1,2048,16,0,53623848,5,114.2984,113.5763,120.9939,8749027
+optimizer,Q1,all_rules,1000000,53628667,"SELECT region, SUM(amount) AS total FROM sales GROUP BY region",1,2048,16,0,17081186,5,67.1984,66.8797,67.7677,14881302
+optimizer,Q2,none,1000000,53628667,"SELECT category, COUNT(*) AS total FROM sales WHERE amount > 500 GROUP BY category",1,2048,16,0,53623848,5,108.6475,107.9871,109.2027,9204075
+optimizer,Q2,projection_pushdown_only,1000000,53628667,"SELECT category, COUNT(*) AS total FROM sales WHERE amount > 500 GROUP BY category",1,2048,16,0,19166846,5,59.8094,59.6990,59.9800,16719776
+optimizer,Q2,predicate_pushdown_only,1000000,53628667,"SELECT category, COUNT(*) AS total FROM sales WHERE amount > 500 GROUP BY category",1,2048,16,0,53623848,5,109.2383,108.4054,125.7286,9154299
+optimizer,Q2,all_rules,1000000,53628667,"SELECT category, COUNT(*) AS total FROM sales WHERE amount > 500 GROUP BY category",1,2048,16,0,19166846,5,60.3161,59.9098,68.9898,16579327
+optimizer,Q3,none,1000000,53628667,"SELECT region, AVG(amount) AS avg_amount FROM sales WHERE quantity >= 3 AND cancelled = false GROUP BY region",1,2048,16,0,53623848,5,149.8358,141.4705,158.4292,6673973
+optimizer,Q3,projection_pushdown_only,1000000,53628667,"SELECT region, AVG(amount) AS avg_amount FROM sales WHERE quantity >= 3 AND cancelled = false GROUP BY region",1,2048,16,0,26331730,5,87.3072,86.4453,107.7412,11453807
+optimizer,Q3,predicate_pushdown_only,1000000,53628667,"SELECT region, AVG(amount) AS avg_amount FROM sales WHERE quantity >= 3 AND cancelled = false GROUP BY region",1,2048,16,0,53623848,5,145.7069,140.7262,183.8776,6863092
+optimizer,Q3,all_rules,1000000,53628667,"SELECT region, AVG(amount) AS avg_amount FROM sales WHERE quantity >= 3 AND cancelled = false GROUP BY region",1,2048,16,0,26331730,5,87.2481,87.1313,90.2888,11461567
+optimizer,Q4,none,1000000,53628667,"SELECT COUNT(*) FROM sales WHERE amount > 1000",1,2048,16,0,53623848,5,85.5472,84.9310,88.6512,11689457
+optimizer,Q4,projection_pushdown_only,1000000,53628667,"SELECT COUNT(*) FROM sales WHERE amount > 1000",1,2048,16,0,8125272,5,12.1983,11.9170,12.2553,81978697
+optimizer,Q4,predicate_pushdown_only,1000000,53628667,"SELECT COUNT(*) FROM sales WHERE amount > 1000",1,2048,16,0,53623848,5,88.3460,86.4379,113.4346,11319135
+optimizer,Q4,all_rules,1000000,53628667,"SELECT COUNT(*) FROM sales WHERE amount > 1000",1,2048,16,0,8125272,5,14.6477,14.3098,15.0148,68270057
+optimizer,Q5,none,1000000,53628667,"SELECT category, MIN(amount) AS minimum, MAX(amount) AS maximum FROM sales GROUP BY category",1,2048,16,0,53623848,5,135.6907,125.7044,148.7995,7369699
+optimizer,Q5,projection_pushdown_only,1000000,53628667,"SELECT category, MIN(amount) AS minimum, MAX(amount) AS maximum FROM sales GROUP BY category",1,2048,16,0,19166846,5,78.1342,76.5690,79.5805,12798495
+optimizer,Q5,predicate_pushdown_only,1000000,53628667,"SELECT category, MIN(amount) AS minimum, MAX(amount) AS maximum FROM sales GROUP BY category",1,2048,16,0,53623848,5,116.3595,116.0904,118.4495,8594057
+optimizer,Q5,all_rules,1000000,53628667,"SELECT category, MIN(amount) AS minimum, MAX(amount) AS maximum FROM sales GROUP BY category",1,2048,16,0,19166846,5,77.3996,76.5600,78.0516,12919971
+projection,Q1,all_columns_read,1000000,53628667,"SELECT region, SUM(amount) AS total FROM sales GROUP BY region",1,2048,16,0,53623848,5,116.7606,115.0302,119.3267,8564534
+projection,Q1,required_columns_only,1000000,53628667,"SELECT region, SUM(amount) AS total FROM sales GROUP BY region",1,2048,16,0,17081186,5,67.6793,67.2529,77.6835,14775567
+projection,Q2,all_columns_read,1000000,53628667,"SELECT category, COUNT(*) AS total FROM sales WHERE amount > 500 GROUP BY category",1,2048,16,0,53623848,5,112.1374,108.3943,147.6086,8917634
+projection,Q2,required_columns_only,1000000,53628667,"SELECT category, COUNT(*) AS total FROM sales WHERE amount > 500 GROUP BY category",1,2048,16,0,19166846,5,82.2212,59.8751,83.8084,12162317
+projection,Q3,all_columns_read,1000000,53628667,"SELECT region, AVG(amount) AS avg_amount FROM sales WHERE quantity >= 3 AND cancelled = false GROUP BY region",1,2048,16,0,53623848,5,168.4411,157.3941,189.1974,5936793
+projection,Q3,required_columns_only,1000000,53628667,"SELECT region, AVG(amount) AS avg_amount FROM sales WHERE quantity >= 3 AND cancelled = false GROUP BY region",1,2048,16,0,26331730,5,93.6356,89.2510,95.3326,10679704
+projection,Q4,all_columns_read,1000000,53628667,"SELECT COUNT(*) FROM sales WHERE amount > 1000",1,2048,16,0,53623848,5,88.3846,85.7986,109.3549,11314192
+projection,Q4,required_columns_only,1000000,53628667,"SELECT COUNT(*) FROM sales WHERE amount > 1000",1,2048,16,0,8125272,5,12.3038,12.0132,12.6523,81276021
+projection,Q5,all_columns_read,1000000,53628667,"SELECT category, MIN(amount) AS minimum, MAX(amount) AS maximum FROM sales GROUP BY category",1,2048,16,0,53623848,5,127.2972,118.3720,153.5549,7855635
+projection,Q5,required_columns_only,1000000,53628667,"SELECT category, MIN(amount) AS minimum, MAX(amount) AS maximum FROM sales GROUP BY category",1,2048,16,0,19166846,5,84.3495,78.5616,89.9180,11855437
+pruning,P1,pruning_off,1000000,53628667,"SELECT COUNT(*) FROM sales WHERE order_id > 900000",1,2048,16,0,8125272,5,8.2320,7.5331,9.0175,121476720
+pruning,P1,pruning_on,1000000,53628667,"SELECT COUNT(*) FROM sales WHERE order_id > 900000",1,2048,16,13,1202811,5,1.6334,1.5952,1.6556,612228155
+pruning,P2,pruning_off,1000000,53628667,"SELECT region, SUM(amount) AS total FROM sales WHERE order_id >= 500000 AND order_id < 550000 GROUP BY region",1,2048,16,0,25206458,5,36.2354,34.3100,45.6915,27597333
+pruning,P2,pruning_on,1000000,53628667,"SELECT region, SUM(amount) AS total FROM sales WHERE order_id >= 500000 AND order_id < 550000 GROUP BY region",1,2048,16,14,3303819,5,7.2063,7.1683,7.6737,138768315
