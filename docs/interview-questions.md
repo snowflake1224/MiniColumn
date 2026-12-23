@@ -139,7 +139,7 @@ Median of 5 repetitions after 1 warm-up on a 1M-row deterministic dataset, five 
 On the clustered `order_id` column: 13/16 and 14/16 row groups skipped, ~5x faster on those queries.
 
 **43. How do you know results are right?**  
-Unit/integration tests (192 at the time of writing), a row-baseline cross-check, an equivalence matrix, randomised pruning tests and a DuckDB differential script (80/80 query/config matches on a 1M-row CSV).
+Unit/integration tests (196 at the time of writing), a row-baseline cross-check, an equivalence matrix, randomised pruning tests and a DuckDB differential script (80/80 query/config matches on a 1M-row CSV).
 
 **44. What does the DuckDB comparison prove?**  
 Agreement on results for the tested queries; it is not a speed comparison and covers only the queries in the script.

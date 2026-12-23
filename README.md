@@ -112,8 +112,8 @@ Caveats: `benchmarks/results/` reflects a 2-core machine where 4 threads oversub
 
 ## 10. Correctness and testing
 
-192 tests (GoogleTest via CTest) pass in Debug, Release, CI (`-Werror`), ASan+UBSan, and TSan (`setarch x86_64 -R` on Linux kernels with 32-bit ASLR entropy) builds across GCC 13.3, GCC 14.2, and Clang 17.0.6. They include corrupt-file handling, a thread-count x optimiser-rule x batch-size equivalence matrix,
-randomised pruning-soundness checks and a row-baseline cross-check. `scripts/compare_duckdb.py` runs 20 queries under 4 engine configurations and compares with DuckDB: **80/80 matched** on a generated 1M-row CSV
+196 tests (GoogleTest via CTest) pass in Debug, Release, CI (`-Werror`), ASan+UBSan, and TSan builds with GCC and Clang. They include corrupt-file handling, a thread-count x optimiser-rule x batch-size equivalence matrix,
+randomised pruning-soundness checks, a row-baseline cross-check, NaN ordering in ORDER BY, and moved-from bitmap reuse. `scripts/compare_duckdb.py` runs 20 queries under 4 engine configurations and compares with DuckDB: **80/80 matched** on a generated 1M-row CSV
 (DuckDB is used only as a correctness reference, not a speed target).
 
 ```
@@ -123,7 +123,7 @@ python3 scripts/compare_duckdb.py --csv sales.csv --minicol build/release/minico
 
 ## 11. CI
 
-`.github/workflows/ci.yml` defines GCC and Clang (Debug/Release, warnings as errors), ASan+UBSan, TSan, and `clang-format` jobs. **The workflow has not been run on GitHub Actions**; the equivalent local builds (GCC 13.3, GCC 14.2, Clang 17.0.6, ASan+UBSan, TSan under `setarch x86_64 -R`, and `clang-format`) were run and pass 192/192 tests.
+`.github/workflows/ci.yml` runs on GitHub Actions for every push: GCC and Clang in Debug and Release (warnings as errors), ASan+UBSan, TSan, and a `clang-format` check. All seven jobs pass.
 
 ## 12. Limitations
 

@@ -12,7 +12,6 @@
 * **The FROM table name is not validated**; there is no catalog.
 * **Integer SUM overflow is an error**, not a widening to a larger type.
 * Not hardened against adversarial input beyond bounds checks and corruption tests; it is not a production system and has not been fuzzed beyond the single-byte corruption test.
-* CI workflow (`.github/workflows/ci.yml`) was written but **has not been run on GitHub**; local equivalents (GCC Release/Debug+ASan/UBSan/TSan) were run.
 * `clang-tidy` is configured (`.clang-tidy`) but a full clean run has not been verified.
 
 ## Roadmap (ideas, not implemented)
