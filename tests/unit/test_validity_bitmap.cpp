@@ -159,3 +159,25 @@ TEST(ValidityBitmap, CopyIsIndependent) {
   ValidityBitmap c = std::move(b);
   EXPECT_TRUE(c.is_null(2));
 }
+
+TEST(ValidityBitmap, MovedFromIsEmptyAndReusable) {
+  ValidityBitmap a(70, false);
+  ValidityBitmap b = std::move(a);
+  EXPECT_EQ(b.size(), 70u);
+  EXPECT_EQ(b.null_count(), 70u);
+  EXPECT_EQ(a.size(), 0u);
+  EXPECT_EQ(a.null_count(), 0u);
+  EXPECT_TRUE(a.words().empty());
+  EXPECT_THROW(a.is_valid(0), std::out_of_range);
+  a.append(false);
+  EXPECT_EQ(a.size(), 1u);
+  EXPECT_EQ(a.null_count(), 1u);
+
+  ValidityBitmap c(5, true);
+  c = std::move(b);
+  EXPECT_EQ(c.size(), 70u);
+  EXPECT_EQ(c.null_count(), 70u);
+  EXPECT_EQ(b.size(), 0u);
+  EXPECT_EQ(b.null_count(), 0u);
+  EXPECT_EQ(b, ValidityBitmap());
+}

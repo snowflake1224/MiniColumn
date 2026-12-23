@@ -209,3 +209,17 @@ TEST(ColumnVector, BulkLargeAppendMatchesExpectation) {
   }
   EXPECT_EQ(c.null_count(), nulls);
 }
+
+TEST(ColumnVector, MovedFromIsEmptyAndReusable) {
+  ColumnVector a(DataType::STRING);
+  a.append_string("x");
+  a.append_null();
+  ColumnVector b = std::move(a);
+  EXPECT_EQ(b.size(), 2u);
+  EXPECT_EQ(b.null_count(), 1u);
+  EXPECT_EQ(a.size(), 0u);
+  EXPECT_EQ(a.null_count(), 0u);
+  a.append_string("y");
+  EXPECT_EQ(a.size(), 1u);
+  EXPECT_EQ(a.string_data()[0], "y");
+}

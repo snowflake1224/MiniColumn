@@ -2,6 +2,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <utility>
 #include <vector>
 
 namespace minicol {
@@ -17,6 +18,23 @@ class ValidityBitmap {
  public:
   ValidityBitmap() = default;
   explicit ValidityBitmap(size_t size, bool valid = true);
+
+  ValidityBitmap(const ValidityBitmap&) = default;
+  ValidityBitmap& operator=(const ValidityBitmap&) = default;
+  // Defaulted moves would leave size_ and null_count_ behind after words_ is emptied. These leave
+  // the source empty, so a moved-from bitmap (and ColumnVector) still satisfies the invariants.
+  ValidityBitmap(ValidityBitmap&& o) noexcept
+      : words_(std::exchange(o.words_, {})),
+        size_(std::exchange(o.size_, 0)),
+        null_count_(std::exchange(o.null_count_, 0)) {}
+  ValidityBitmap& operator=(ValidityBitmap&& o) noexcept {
+    if (this != &o) {
+      words_ = std::exchange(o.words_, {});
+      size_ = std::exchange(o.size_, 0);
+      null_count_ = std::exchange(o.null_count_, 0);
+    }
+    return *this;
+  }
 
   size_t size() const noexcept { return size_; }
   bool empty() const noexcept { return size_ == 0; }

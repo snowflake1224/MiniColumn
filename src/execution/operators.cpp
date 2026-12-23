@@ -1,7 +1,9 @@
 #include "minicol/execution/operators.hpp"
 
 #include <algorithm>
+#include <cmath>
 #include <numeric>
+#include <type_traits>
 
 #include "minicol/common/error.hpp"
 #include "minicol/execution/expression_eval.hpp"
@@ -139,6 +141,17 @@ bool HashAggregateOperator::next_impl(DataChunk& out) {
 
 namespace {
 
+// NaN compares false against everything, which breaks the strict weak ordering std::stable_sort
+// requires. NaN is ordered after every number, as in PostgreSQL.
+template <class T>
+bool value_less(const T& a, const T& b) {
+  if constexpr (std::is_floating_point_v<T>) {
+    if (std::isnan(a)) return false;
+    if (std::isnan(b)) return true;
+  }
+  return a < b;
+}
+
 template <class T>
 void sort_order(std::vector<uint32_t>& order, const ColumnVector& col, std::span<const T> data,
                 bool desc) {
@@ -149,7 +162,7 @@ void sort_order(std::vector<uint32_t>& order, const ColumnVector& col, std::span
     const bool na = !v.get_unchecked(a);
     const bool nb = !v.get_unchecked(b);
     if (na || nb) return !na && nb;
-    return desc ? data[b] < data[a] : data[a] < data[b];
+    return desc ? value_less(data[b], data[a]) : value_less(data[a], data[b]);
   });
 }
 

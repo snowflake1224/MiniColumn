@@ -47,7 +47,8 @@ A randomised test compares pruned and unpruned results over generated data and p
 SQL three-valued logic: comparisons with NULL are unknown; `AND`/`OR` follow the standard truth tables; WHERE keeps only rows
 that are TRUE. Aggregates ignore NULLs (`COUNT(*)` counts rows); `SUM/AVG/MIN/MAX` of no non-NULL values is NULL; `COUNT` is 0.
 A global aggregate over empty input returns one row; `GROUP BY` over empty input returns none. Integer `SUM` overflow raises an `ExecutionError`
-rather than wrapping. ORDER BY puts NULLs last in both directions.
+rather than wrapping. ORDER BY puts NULLs last in both directions. A floating-point NaN sorts after every number in ASC order
+and before them in DESC order, but always ahead of NULLs, so the comparator stays a strict weak ordering.
 
 ## Comparisons of mixed int/double
 
